@@ -2,8 +2,6 @@ function simulador() {
     const contPre = document.getElementById("pre-simulation");
     const contPost = document.getElementById("post-simulation");
 
-    contPost.classList.remove('disabled');
-    contPre.classList.add('disabled');
 
     //variables que capturan los valores de los campos
     let cNombres = document.getElementById("nombres_apellidos").value;
@@ -25,34 +23,37 @@ function simulador() {
 
 
     if (cNombres == "" || cEmail == "" || cMonto == "" || cTiempo == "") {
-    alert("Por favor llenar los campos correspondientes");
-} else {
-    switch (cTiempo) {
-        case '1':
-            // Si el tiempo corresponde a un año
-            ganancia = (cMonto * 0.008) * 12;
-            total = parseInt(cMonto) + parseInt(ganancia);
-            sInteres.textContent = '0.8%';
-            sTiempo.textContent = '12 Meses';
-            break;
+        alert("Por favor llenar los campos correspondientes");
+    } else {
+        contPost.classList.remove('disabled');
+        contPre.classList.add('disabled');
 
-        case '2':
-            // Si el tiempo corresponde a dos años
-            ganancia = (cMonto * 0.013) * 24;
-            total = parseInt(cMonto) + parseInt(ganancia);
-            sInteres.textContent = '1.3%';
-            sTiempo.textContent = '24 Meses';
-            break;
+        switch (cTiempo) {
+            case '1':
+                // Si el tiempo corresponde a un año
+                ganancia = (cMonto * 0.008) * 12;
+                total = parseInt(cMonto) + parseInt(ganancia);
+                sInteres.textContent = '0.8%';
+                sTiempo.textContent = '12 Meses';
+                break;
 
-        case '3':
-            // Si el tiempo corresponde a tres años
-            ganancia = (cMonto * 0.017) * 36;
-            total = parseInt(cMonto) + parseInt(ganancia);
-            sInteres.textContent = '1.7%';
-            sTiempo.textContent = '36 Meses';
-            break;
+            case '2':
+                // Si el tiempo corresponde a dos años
+                ganancia = (cMonto * 0.013) * 24;
+                total = parseInt(cMonto) + parseInt(ganancia);
+                sInteres.textContent = '1.3%';
+                sTiempo.textContent = '24 Meses';
+                break;
+
+            case '3':
+                // Si el tiempo corresponde a tres años
+                ganancia = (cMonto * 0.017) * 36;
+                total = parseInt(cMonto) + parseInt(ganancia);
+                sInteres.textContent = '1.7%';
+                sTiempo.textContent = '36 Meses';
+                break;
+        }
     }
-}
 
 
     sTotal.textContent = total.toFixed(2);
