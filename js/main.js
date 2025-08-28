@@ -24,35 +24,39 @@ function simulador() {
     let total = 0;
 
 
-
+    if (cNombres == "" || cEmail == "" || cMonto == "" || cTiempo == "") {
+    alert("Por favor llenar los campos correspondientes");
+} else {
     switch (cTiempo) {
         case '1':
-            //en este case realizaremos el calculo si el tiempo corresponde a un año
+            // Si el tiempo corresponde a un año
             ganancia = (cMonto * 0.008) * 12;
             total = parseInt(cMonto) + parseInt(ganancia);
             sInteres.textContent = '0.8%';
-            sTiempo.textContent = '12 Meses'
-
+            sTiempo.textContent = '12 Meses';
             break;
+
         case '2':
-            //en este case realizaremos el calculo si el tiempo corresponde a un dos años
+            // Si el tiempo corresponde a dos años
             ganancia = (cMonto * 0.013) * 24;
             total = parseInt(cMonto) + parseInt(ganancia);
-            sInteres.textContent = '0.13%';
-            sTiempo.textContent = '24 Meses'
+            sInteres.textContent = '1.3%';
+            sTiempo.textContent = '24 Meses';
             break;
+
         case '3':
-            //en este case realizaremos el calculo si el tiempo corresponde a un tres años
+            // Si el tiempo corresponde a tres años
             ganancia = (cMonto * 0.017) * 36;
             total = parseInt(cMonto) + parseInt(ganancia);
-            sInteres.textContent = '0.17%';
-            sTiempo.textContent = '36 Meses'
+            sInteres.textContent = '1.7%';
+            sTiempo.textContent = '36 Meses';
             break;
     }
+}
 
 
-    sTotal.textContent = total;
-    sGanancia.textContent = ganancia;
+    sTotal.textContent = total.toFixed(2);
+    sGanancia.textContent = ganancia.toFixed(2);
     sNombres.textContent = cNombres;
     sCorreo.textContent = cEmail;
 
