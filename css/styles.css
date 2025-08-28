@@ -241,6 +241,38 @@ form button:hover {
     font-weight: 700;
     color: #0ef3ff;
 }
+footer {
+    background: #111;              
+    color: #ddd;                   
+    text-align: center;            
+    padding: 20px 10px;            
+    margin-top: 40px;              
+    font-size: 16px;               /* Un poco más grande */
+    font-family: 'Montserrat', sans-serif; /* Tipografía moderna */
+    letter-spacing: 0.8px;         
+    border-top: 2px solid #00c4cc; 
+}
+
+footer p {
+    margin: 0;
+    line-height: 1.6;              /* Mejor separación entre líneas */
+}
+
+footer strong {
+    font-weight: 600;              /* Semi-negrita para destacar */
+}
+
+footer a {
+    color: #00c4cc;                
+    text-decoration: none;         
+    font-weight: 600;
+    transition: 0.3s ease-in-out;  
+}
+
+footer a:hover {
+    color: #00e0ff;                
+    text-decoration: underline;    
+}
 
 /* ===== ANIMACIÓN ===== */
 @keyframes fadeIn {
